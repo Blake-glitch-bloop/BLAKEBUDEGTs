@@ -4,7 +4,7 @@ const money = (value) => new Intl.NumberFormat('en-US', { style: 'currency', cur
 
 const today = new Date();
 const futureDate = (days) => { const d = new Date(today); d.setDate(d.getDate() + days); return d.toISOString().slice(0, 10); };
-const defaultData = { goal: null, spending: [], renewals: [], owes: [], sound: true };
+const defaultData = { goal: null, weeklyEarned: 0, spending: [], renewals: [], owes: [], sound: true };
 let data = loadData();
 
 function loadData() {
@@ -43,6 +43,18 @@ function renderGoal() {
 }
 function daysUntil(dateString) { const date = new Date(dateString + 'T12:00:00'); const base = new Date(); base.setHours(12,0,0,0); return Math.ceil((date - base) / 86400000); }
 function renderLists() {
+  const spentThisWeek = data.spending.reduce((total, item) => total + Number(item.amount), 0);
+  const goalTarget = data.goal ? Number(data.goal.target) : 0;
+  const goalMoney = data.goal ? Number(data.goal.saved) : 0;
+  const moneyPercent = goalTarget > 0 ? Math.min(100, Math.max(0, Math.round((goalMoney / goalTarget) * 100))) : 0;
+  const leftPercent = 100 - moneyPercent;
+  $('#weeklyAvailable').textContent = money(data.goal ? data.goal.saved : 0);
+  $('#weeklyEarned').textContent = money(data.weeklyEarned || 0);
+  $('#weeklySpent').textContent = money(spentThisWeek);
+  $('#moneyPercent').textContent = moneyPercent + '%';
+  $('#leftPercent').textContent = leftPercent + '%';
+  $('#weeklyPie').style.background = `conic-gradient(var(--mint) 0 ${moneyPercent}%, #78b9ed ${moneyPercent}% 100%)`;
+  $('#weeklyPie').setAttribute('aria-label', `Goal money chart: ${moneyPercent} percent money and ${leftPercent} percent left`);
   $('#spendingList').innerHTML = data.spending.length ? data.spending.map((item, i) => `<li class="list-item"><div class="list-item-main"><strong>${escapeHTML(item.name)}</strong><span>This week</span></div><span class="item-amount">${money(item.amount)}</span><button class="delete-item" data-list="spending" data-index="${i}" aria-label="Delete ${escapeHTML(item.name)}">×</button></li>`).join('') : '<li class="empty-item">Nothing added yet. Nice and tidy!</li>';
   const sortedRenewals = data.renewals.map((item, index) => ({...item,index})).sort((a,b) => a.date.localeCompare(b.date));
   $('#renewalList').innerHTML = sortedRenewals.length ? sortedRenewals.map(item => { const days = daysUntil(item.date); const when = days < 0 ? 'Past due' : days === 0 ? 'Today!' : days === 1 ? 'Tomorrow' : `In ${days} days`; return `<li class="list-item"><div class="list-item-main"><strong>${escapeHTML(item.name)}</strong><span>${when}</span></div><button class="delete-item" data-list="renewals" data-index="${item.index}" aria-label="Delete ${escapeHTML(item.name)}">×</button></li>`; }).join('') : '<li class="empty-item">No surprise charges here.</li>';
@@ -60,11 +72,35 @@ $('#editBudget').addEventListener('click', () => { $('#goalName').value = data.g
 $('#savingForm').addEventListener('submit', (event) => { event.preventDefault(); data.goal.saved = Math.min(Number(data.goal.target), Number(data.goal.saved) + Number($('#savingAmount').value)); $('#savingAmount').value=''; saveData(); renderGoal(); playSuccess(); showToast('Savings added—nice move! ⭐'); });
 
 function addItem(formId, list, itemFactory, message) { $(formId).addEventListener('submit', (event) => { event.preventDefault(); data[list].push(itemFactory()); event.target.reset(); saveData(); renderLists(); showToast(message); }); }
-addItem('#spendingForm','spending',() => ({name:$('#spendingName').value.trim(),amount:Number($('#spendingAmount').value)}),'Purchase added to this week.');
+$('#earningsForm').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const amount = Number($('#earningsAmount').value);
+  data.weeklyEarned = Number(data.weeklyEarned || 0) + amount;
+  data.goal.saved = Number(data.goal.saved) + amount;
+  event.target.reset(); saveData(); renderGoal(); playSuccess(); showToast('Money added to your savings! ⭐');
+});
+$('#spendingForm').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const amount = Number($('#spendingAmount').value);
+  if (amount > Number(data.goal.saved)) { showToast('You do not have enough money saved for that.'); return; }
+  data.spending.push({name:$('#spendingName').value.trim(), amount});
+  data.goal.saved = Math.max(0, Number(data.goal.saved) - amount);
+  event.target.reset(); saveData(); renderGoal(); showToast(`${money(amount)} removed from your savings.`);
+});
 addItem('#renewalForm','renewals',() => ({name:$('#renewalName').value.trim(),date:$('#renewalDate').value}),'Reminder added—no surprises!');
 addItem('#oweForm','owes',() => ({name:$('#oweName').value.trim(),amount:Number($('#oweAmount').value),done:false}),'Added to your checklist.');
 
-$('#dashboard').addEventListener('click', (event) => { const button = event.target.closest('.delete-item'); if (!button) return; data[button.dataset.list].splice(Number(button.dataset.index),1); saveData(); renderLists(); });
+$('#newWeekButton').addEventListener('click', () => {
+  data.weeklyEarned = 0; data.spending = []; saveData(); renderLists(); showToast('Fresh week started! Your savings stay safe.');
+});
+
+$('#dashboard').addEventListener('click', (event) => {
+  const button = event.target.closest('.delete-item'); if (!button) return;
+  const list = button.dataset.list; const index = Number(button.dataset.index); const removed = data[list][index];
+  data[list].splice(index, 1);
+  if (list === 'spending' && removed) data.goal.saved = Number(data.goal.saved) + Number(removed.amount);
+  saveData(); renderGoal();
+});
 $('#dashboard').addEventListener('change', (event) => { if (!event.target.matches('.check-item')) return; data.owes[Number(event.target.dataset.index)].done = event.target.checked; saveData(); renderLists(); if (event.target.checked) { playSuccess(); showToast('Handled! One less thing to remember.'); } });
 $('#soundToggle').addEventListener('click', () => { data.sound = !data.sound; $('#soundToggle').textContent = data.sound ? '🔊 Sounds on' : '🔇 Sounds off'; $('#soundToggle').setAttribute('aria-pressed', String(data.sound)); saveData(); if (data.sound) playSuccess(); });
 

@@ -84,13 +84,30 @@
 
       <div class="dashboard-grid">
         <article class="card list-card spending-card">
-          <div class="card-title-row"><div><p class="card-kicker">Emma’s easy way</p><h3>Weekly spending</h3></div><span class="card-icon coral">✎</span></div>
-          <p class="helper">Add purchases once a week. No daily homework!</p>
+          <div class="card-title-row"><div><p class="card-kicker">Your money this week</p><h3>Weekly spending</h3></div><span class="card-icon coral">✎</span></div>
+          <p class="helper">Add money you earn, then log purchases as you spend.</p>
+          <div class="weekly-summary">
+            <div><span>Money available</span><strong id="weeklyAvailable">$0.00</strong></div>
+            <div><span>Earned this week</span><strong id="weeklyEarned">$0.00</strong></div>
+            <div><span>Spent this week</span><strong id="weeklySpent">$0.00</strong></div>
+          </div>
+          <div class="weekly-chart-wrap">
+            <div class="weekly-pie" id="weeklyPie" role="img" aria-label="Goal money chart: 0 percent money and 100 percent left"></div>
+            <div class="weekly-chart-labels" aria-hidden="true">
+              <div><span class="chart-dot money-dot"></span><span>Money</span><strong id="moneyPercent">0%</strong></div>
+              <div><span class="chart-dot left-dot"></span><span>How much left</span><strong id="leftPercent">100%</strong></div>
+            </div>
+          </div>
+          <form class="mini-form earnings-form" id="earningsForm">
+            <label for="earningsAmount">Money earned this week</label>
+            <div class="form-row"><div class="money-input small"><span aria-hidden="true">$</span><input id="earningsAmount" aria-label="Money earned this week" type="number" min="0.01" step="0.01" placeholder="10" required></div><button type="submit">Add money</button></div>
+          </form>
           <ul class="item-list" id="spendingList"></ul>
           <form class="mini-form" id="spendingForm">
             <input id="spendingName" aria-label="Purchase name" maxlength="30" placeholder="What did you buy?" required>
-            <div class="form-row"><div class="money-input small"><span>$</span><input id="spendingAmount" aria-label="Purchase amount" type="number" min="0.01" step="0.01" placeholder="0" required></div><button type="submit">Add</button></div>
+            <div class="form-row"><div class="money-input small"><span aria-hidden="true">$</span><input id="spendingAmount" aria-label="Purchase amount" type="number" min="0.01" step="0.01" placeholder="0" required></div><button type="submit">Spend</button></div>
           </form>
+          <button class="new-week-button" id="newWeekButton" type="button">Start a new week</button>
         </article>
 
         <article class="card list-card renewals-card">
@@ -104,12 +121,12 @@
         </article>
 
         <article class="card list-card owes-card">
-          <div class="card-title-row"><div><p class="card-kicker">Jordan’s checklist</p><h3>What I owe</h3></div><span class="card-icon yellow">✓</span></div>
+          <div class="card-title-row"><div><p class="card-kicker">Your pay-back checklist</p><h3>What I owe</h3></div><span class="card-icon yellow">✓</span></div>
           <p class="helper">Know what’s due—and tap it when it’s handled.</p>
           <ul class="item-list" id="oweList"></ul>
           <form class="mini-form" id="oweForm">
             <input id="oweName" aria-label="What or who you owe" maxlength="30" placeholder="Pay Dad back" required>
-            <div class="form-row"><div class="money-input small"><span>$</span><input id="oweAmount" aria-label="Amount owed" type="number" min="0.01" step="0.01" placeholder="0" required></div><button type="submit">Add</button></div>
+            <div class="form-row"><div class="money-input small"><span aria-hidden="true">$</span><input id="oweAmount" aria-label="Amount owed" type="number" min="0.01" step="0.01" placeholder="0" required></div><button type="submit">Add</button></div>
           </form>
         </article>
       </div>
