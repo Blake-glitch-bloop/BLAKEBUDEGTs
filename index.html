@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8e8">
+  <title>Pocket Plan — A budget buddy for kids</title>
+  <meta name="description" content="A bright, friendly budget tracker that helps kids save, plan, and remember what is due.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Pocket Plan home">
+      <span class="brand-mark">P</span>
+      <span>Pocket Plan</span>
+    </a>
+    <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" title="Turn sounds on or off">🔊 Sounds on</button>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow">Your money. Your mission.</p>
+        <h1 id="heroTitle">Make your money<br><em>do cool stuff.</em></h1>
+        <p class="hero-text">Save for something awesome, remember what’s due, and see where your money went—without doing math every day.</p>
+        <button class="primary-button" id="startBudget" type="button">Create my budget <span>→</span></button>
+      </div>
+      <div class="hero-visual" aria-label="Example savings note">
+        <div class="tape"></div>
+        <div class="doodle-star">✦</div>
+        <div class="goal-note">
+          <div class="note-heading"><span>MY BIG GOAL</span><span>🎯</span></div>
+          <strong>Pokémon card kit</strong>
+          <div class="big-number"><span>$</span>42</div>
+          <div class="progress-track"><div style="width: 70%"></div></div>
+          <div class="progress-labels"><span>$30 saved</span><span>$12 to go!</span></div>
+          <div class="sticker">SO<br>CLOSE!</div>
+        </div>
+        <p class="scribble">tiny steps = big wins!</p>
+      </div>
+    </section>
+
+    <section class="budget-section" id="budgetSection" aria-labelledby="budgetTitle">
+      <div class="section-intro">
+        <p class="eyebrow">Start here</p>
+        <h2 id="budgetTitle">What’s your money mission?</h2>
+        <p>Pick something worth saving for. You can always change it later.</p>
+      </div>
+      <form class="budget-form" id="budgetForm">
+        <label>What are you saving for?
+          <input id="goalName" name="goalName" maxlength="40" placeholder="A Pokémon booster pack..." required>
+        </label>
+        <label>How much does it cost?
+          <div class="money-input"><span>$</span><input id="goalAmount" name="goalAmount" type="number" min="1" max="99999" step="0.01" placeholder="40" required></div>
+        </label>
+        <label>How much have you saved?
+          <div class="money-input"><span>$</span><input id="savedAmount" name="savedAmount" type="number" min="0" max="99999" step="0.01" placeholder="0"></div>
+        </label>
+        <button class="primary-button submit-button" type="submit">Let’s do this! <span>★</span></button>
+      </form>
+    </section>
+
+    <section class="dashboard" id="dashboard" aria-labelledby="dashTitle" hidden>
+      <div class="dash-heading">
+        <div><p class="eyebrow">Your pocket dashboard</p><h2 id="dashTitle">Hey, money hero! 👋</h2></div>
+        <button class="outline-button" id="editBudget" type="button">Edit goal</button>
+      </div>
+
+      <div class="goal-card card">
+        <div class="goal-copy">
+          <p class="card-kicker">Saving for</p>
+          <h3 id="displayGoal">My goal</h3>
+          <p><strong id="displaySaved">$0</strong> of <span id="displayTarget">$0</span> saved</p>
+        </div>
+        <div class="goal-ring" id="goalRing"><span id="percentText">0%</span><small>there!</small></div>
+        <div class="wide-progress"><div id="wideProgress"></div></div>
+        <p class="goal-message" id="goalMessage">Your adventure starts now.</p>
+        <form class="quick-add" id="savingForm">
+          <label for="savingAmount">Add to savings</label>
+          <div><div class="money-input small"><span>$</span><input id="savingAmount" type="number" min="0.01" step="0.01" placeholder="5" required></div><button type="submit">Add it!</button></div>
+        </form>
+      </div>
+
+      <div class="dashboard-grid">
+        <article class="card list-card spending-card">
+          <div class="card-title-row"><div><p class="card-kicker">Emma’s easy way</p><h3>Weekly spending</h3></div><span class="card-icon coral">✎</span></div>
+          <p class="helper">Add purchases once a week. No daily homework!</p>
+          <ul class="item-list" id="spendingList"></ul>
+          <form class="mini-form" id="spendingForm">
+            <input id="spendingName" aria-label="Purchase name" maxlength="30" placeholder="What did you buy?" required>
+            <div class="form-row"><div class="money-input small"><span>$</span><input id="spendingAmount" aria-label="Purchase amount" type="number" min="0.01" step="0.01" placeholder="0" required></div><button type="submit">Add</button></div>
+          </form>
+        </article>
+
+        <article class="card list-card renewals-card">
+          <div class="card-title-row"><div><p class="card-kicker">No surprise charges</p><h3>Coming up</h3></div><span class="card-icon purple">⏰</span></div>
+          <p class="helper">See renewals before they charge you.</p>
+          <ul class="item-list" id="renewalList"></ul>
+          <form class="mini-form" id="renewalForm">
+            <input id="renewalName" aria-label="Subscription name" maxlength="30" placeholder="Roblox Premium" required>
+            <div class="form-row"><input id="renewalDate" aria-label="Renewal date" type="date" required><button type="submit">Remind me</button></div>
+          </form>
+        </article>
+
+        <article class="card list-card owes-card">
+          <div class="card-title-row"><div><p class="card-kicker">Jordan’s checklist</p><h3>What I owe</h3></div><span class="card-icon yellow">✓</span></div>
+          <p class="helper">Know what’s due—and tap it when it’s handled.</p>
+          <ul class="item-list" id="oweList"></ul>
+          <form class="mini-form" id="oweForm">
+            <input id="oweName" aria-label="What or who you owe" maxlength="30" placeholder="Pay Dad back" required>
+            <div class="form-row"><div class="money-input small"><span>$</span><input id="oweAmount" aria-label="Amount owed" type="number" min="0.01" step="0.01" placeholder="0" required></div><button type="submit">Add</button></div>
+          </form>
+        </article>
+      </div>
+      <p class="save-note">🔒 Your info stays saved on this device.</p>
+    </section>
+  </main>
+
+  <footer><span>Pocket Plan</span><p>Small money moves. Big future you. ✨</p></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

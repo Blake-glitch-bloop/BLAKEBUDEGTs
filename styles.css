@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Gochi+Hand&family=Nunito:wght@700;800;900&display=swap');
+
+:root { --ink:#253036; --cream:#fffaf0; --paper:#fffdf7; --orange:#ff6b45; --yellow:#ffd95a; --purple:#8c78e8; --mint:#82d6b2; --line:#ded8ca; --shadow:0 12px 0 rgba(37,48,54,.08); }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; color:var(--ink); background:var(--cream); font-family:'DM Sans',sans-serif; line-height:1.5; }
+button,input { font:inherit; }
+button { cursor:pointer; }
+.paper-grain { position:fixed; inset:0; pointer-events:none; opacity:.22; z-index:20; background-image:radial-gradient(#253036 0.55px, transparent 0.7px); background-size:6px 6px; }
+.topbar { max-width:1180px; margin:auto; height:88px; padding:0 24px; display:flex; align-items:center; justify-content:space-between; }
+.brand { color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:11px; font:900 22px 'Nunito',sans-serif; }
+.brand-mark { width:39px; height:39px; display:grid; place-items:center; color:white; background:var(--orange); border:2px solid var(--ink); border-radius:12px 12px 12px 4px; transform:rotate(-3deg); }
+.sound-toggle,.outline-button { border:1.5px solid var(--line); border-radius:999px; background:rgba(255,255,255,.55); padding:9px 14px; color:var(--ink); font-size:13px; font-weight:700; }
+main { overflow:hidden; }
+.hero { max-width:1180px; min-height:625px; padding:70px 52px 90px; margin:auto; display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:60px; }
+.eyebrow,.card-kicker { margin:0 0 12px; color:#697478; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:2px; }
+h1,h2,h3 { font-family:'Nunito',sans-serif; margin:0; line-height:1.04; }
+h1 { font-size:clamp(52px,7vw,82px); letter-spacing:-4px; }
+h1 em { color:var(--orange); font:normal 58px 'Gochi Hand',cursive; letter-spacing:0; }
+.hero-text { font-size:18px; max-width:530px; color:#586367; margin:28px 0 32px; }
+.primary-button { border:2px solid var(--ink); border-radius:13px 13px 13px 4px; color:white; background:var(--orange); padding:14px 20px; font-weight:800; box-shadow:4px 4px 0 var(--ink); transition:.18s; }
+.primary-button:hover { transform:translate(-1px,-2px); box-shadow:6px 6px 0 var(--ink); }
+.primary-button:active { transform:translate(3px,3px); box-shadow:1px 1px 0 var(--ink); }
+.primary-button span { margin-left:18px; }
+.hero-visual { position:relative; min-height:410px; display:grid; place-items:center; }
+.goal-note { position:relative; width:min(390px,90%); background:#fff; border:2px solid var(--ink); padding:35px; transform:rotate(2deg); box-shadow:12px 14px 0 #f5dca9; }
+.tape { position:absolute; z-index:2; width:105px; height:34px; top:11px; left:50%; background:rgba(255,217,90,.78); transform:translateX(-50%) rotate(-4deg); }
+.note-heading,.progress-labels { display:flex; justify-content:space-between; font-size:11px; font-weight:800; letter-spacing:1.4px; }
+.goal-note strong { display:block; margin:20px 0 5px; font:800 25px 'Nunito',sans-serif; }
+.big-number { font:900 80px 'Nunito',sans-serif; line-height:1; }.big-number span { font-size:32px; vertical-align:top; }
+.progress-track,.wide-progress { height:13px; background:#eee9dd; border-radius:99px; overflow:hidden; margin:20px 0 9px; border:1px solid #d8d0c0; }
+.progress-track div,.wide-progress div { height:100%; background:var(--mint); border-radius:99px; }
+.sticker { position:absolute; right:-35px; bottom:-25px; width:88px; aspect-ratio:1; display:grid; place-items:center; border-radius:50%; text-align:center; font:900 16px 'Nunito'; background:var(--yellow); border:2px solid var(--ink); transform:rotate(-10deg); }
+.scribble { position:absolute; right:3px; bottom:-12px; font:24px 'Gochi Hand'; transform:rotate(-5deg); }.doodle-star { position:absolute; left:5px; top:60px; font-size:50px; color:var(--orange); transform:rotate(-15deg); }
+.budget-section { padding:90px max(24px,calc((100vw - 1060px)/2)); background:#eaf7f0; border-block:1px solid #cfe5d9; display:grid; grid-template-columns:.8fr 1.2fr; gap:75px; }
+.section-intro h2,.dash-heading h2 { font-size:clamp(36px,5vw,52px); letter-spacing:-2px; }.section-intro>p:last-child { color:#61706a; }
+.budget-form { background:var(--paper); border:2px solid var(--ink); padding:30px; box-shadow:8px 8px 0 var(--ink); display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+label { display:block; font-size:13px; font-weight:800; }
+input { width:100%; border:1.5px solid #cfc8b9; border-radius:9px; background:white; padding:11px 12px; margin-top:7px; color:var(--ink); outline:none; }
+input:focus { border-color:var(--purple); box-shadow:0 0 0 3px rgba(140,120,232,.17); }
+.budget-form label:first-child { grid-column:1/-1; }.submit-button { align-self:end; height:47px; }
+.money-input { position:relative; }.money-input>span { position:absolute; z-index:1; left:13px; top:50%; transform:translateY(-25%); color:#6b7374; font-weight:700; }.money-input input { padding-left:28px; }
+.dashboard { max-width:1180px; margin:auto; padding:90px 24px 110px; }.dash-heading { display:flex; justify-content:space-between; align-items:end; margin-bottom:35px; }
+.card { background:var(--paper); border:1.5px solid var(--ink); box-shadow:var(--shadow); }.goal-card { position:relative; display:grid; grid-template-columns:1fr 150px; padding:32px 35px; margin-bottom:24px; overflow:hidden; }.goal-card:after { content:'✦'; position:absolute; right:190px; top:22px; font-size:25px; color:var(--yellow); }
+.goal-copy h3 { font-size:34px; }.goal-copy p:last-child { color:#687175; }.goal-copy strong { color:var(--orange); font-size:21px; }
+.goal-ring { grid-row:1/4; grid-column:2; width:125px; height:125px; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:conic-gradient(var(--orange) 0%,#eee9dd 0); position:relative; }
+.goal-ring:before { content:''; position:absolute; inset:11px; background:var(--paper); border-radius:50%; }.goal-ring span,.goal-ring small { position:relative; z-index:1; }.goal-ring span { font:900 25px 'Nunito'; }.goal-ring small { font-size:11px; font-weight:700; }
+.wide-progress { width:calc(100% - 25px); margin:12px 0 7px; }.goal-message { margin:0; color:#65706f; font:19px 'Gochi Hand'; }
+.quick-add { margin-top:23px; padding-top:19px; border-top:1px dashed #ccc3b2; }.quick-add>div { display:flex; gap:9px; margin-top:5px; }.quick-add .money-input { max-width:130px; }.quick-add button,.mini-form button { border:0; border-radius:8px; color:#fff; background:var(--ink); padding:9px 15px; font-size:13px; font-weight:800; }
+.dashboard-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }.list-card { padding:25px; min-width:0; }.card-title-row { display:flex; justify-content:space-between; gap:10px; }.card-title-row h3 { font-size:24px; }.card-icon { flex:0 0 auto; width:38px; height:38px; display:grid; place-items:center; border:1.5px solid var(--ink); border-radius:50%; font-weight:900; }.coral{background:#ffad95}.purple{background:#c8bdf8}.yellow{background:var(--yellow)}
+.helper { min-height:43px; margin:12px 0; font-size:13px; color:#697274; }.item-list { padding:0; margin:0 0 16px; list-style:none; min-height:106px; }.list-item { display:flex; align-items:center; gap:9px; border-top:1px dashed #d9d1c2; padding:10px 0; font-size:13px; }.list-item:first-child { border-top:0; }.list-item-main { min-width:0; flex:1; }.list-item-main strong { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }.list-item-main span { color:#788183; font-size:11px; }.item-amount { font-weight:800; }.delete-item { width:24px; border:0; color:#919795; background:transparent; font-size:17px; }.check-item { appearance:none; width:19px; height:19px; padding:0; margin:0; border:1.5px solid var(--ink); border-radius:50%; }.check-item:checked { background:var(--mint); box-shadow:inset 0 0 0 4px white; }.done { opacity:.48; text-decoration:line-through; }
+.empty-item { color:#929997; font-size:12px; padding:25px 0; text-align:center; }.mini-form { border-top:1px solid #e5dfd2; padding-top:13px; }.mini-form input { padding:9px; font-size:12px; }.form-row { display:flex; gap:8px; align-items:end; }.form-row>*:first-child { flex:1; min-width:0; }.small>span { font-size:12px; }.save-note { text-align:center; color:#78817e; font-size:12px; margin-top:27px; }
+footer { background:var(--ink); color:#fffaf0; padding:28px max(24px,calc((100vw - 1132px)/2)); display:flex; justify-content:space-between; align-items:center; }footer span { font:900 19px 'Nunito'; }footer p { margin:0; font-size:13px; }
+.toast { position:fixed; left:50%; bottom:25px; z-index:30; transform:translate(-50%,130px); background:var(--ink); color:white; border-radius:999px; padding:12px 20px; font-size:13px; font-weight:700; transition:.3s; box-shadow:0 8px 25px rgba(0,0,0,.2); }.toast.show { transform:translate(-50%,0); }
+[hidden] { display:none!important; }
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:45px}.hero-visual{min-height:420px}.budget-section{grid-template-columns:1fr;gap:30px}.dashboard-grid{grid-template-columns:1fr 1fr}.owes-card{grid-column:1/-1}.goal-card{grid-template-columns:1fr 120px}}
+@media(max-width:580px){.topbar{height:70px}.brand{font-size:18px}.sound-toggle{font-size:0}.sound-toggle:first-letter{font-size:17px}.hero{padding:45px 22px 70px;gap:20px}h1{font-size:51px}h1 em{font-size:41px}.hero-text{font-size:16px}.hero-visual{min-height:380px}.goal-note{padding:27px}.big-number{font-size:65px}.scribble{display:none}.budget-form{grid-template-columns:1fr;padding:22px}.budget-form label{grid-column:1/-1}.dashboard{padding-top:65px}.dash-heading{align-items:center}.dash-heading h2{font-size:34px}.goal-card{grid-template-columns:1fr;padding:25px}.goal-ring{grid-row:auto;grid-column:auto;margin-top:20px}.dashboard-grid{grid-template-columns:1fr}.owes-card{grid-column:auto}footer{align-items:flex-start;gap:15px;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
